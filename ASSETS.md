@@ -1,6 +1,19 @@
-# Vector assets
+# Assets
 
 Local copies only. Nothing is hotlinked at runtime.
+
+## Night traffic background
+
+- File: `public/video/night-traffic.mp4` (silent 1280×720 loop) and poster `public/video/night-traffic.jpg`
+- Title: Blurred Bokeh Effect Traffic on the Road at Night
+- Author: Asko
+- Source page: https://www.pexels.com/video/blurred-bokeh-effect-traffic-on-the-road-at-night-5274909/
+- Pexels video id: 5274909
+- License: Pexels License, https://www.pexels.com/license/
+- License notes: free to use, including commercially; attribution is not required; modification is allowed. This is not CC0. The clip is stored locally and used as a muted background behind the existing space look.
+- Changes: audio removed, scaled to 1280×720, re-encoded for the site.
+- Content check: frames show blurred night headlights and taillights only. No Porsche marks, no other car logos, no official brand footage.
+- Used as a subtle looping background on the landing and public pages, and more faintly in the app. Hidden when `prefers-reduced-motion` is on.
 
 ## Original Smena art
 

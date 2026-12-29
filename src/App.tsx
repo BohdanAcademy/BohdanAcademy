@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom'
+import { AmbientVideo } from './ambient'
 import { Analytics } from './pages/Analytics'
 import { ChartPage } from './pages/Chart'
 import { Journal } from './pages/Journal'
@@ -23,29 +24,32 @@ function DemoGate() {
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Landing />} />
-      <Route path="/demo" element={<DemoGate />} />
-      <Route path="/pricing" element={<Pricing />} />
-      <Route path="/roast" element={<Roast />} />
-      <Route path="/legal" element={<Legal />} />
-      <Route path="/u/:handle" element={<PublicProfile />} />
-      <Route path="/app" element={<Shell />}>
-        <Route index element={<Today />} />
-        <Route path="journal" element={<Journal book="live" />} />
-        <Route path="backtest" element={<Journal book="backtest" />} />
-        <Route path="chart" element={<ChartPage book="live" />} />
-        <Route path="analytics" element={<Analytics book="live" />} />
-        <Route path="accounts" element={<Accounts />} />
-        <Route path="market" element={<Market />} />
-        <Route path="calc" element={<Calculator />} />
-        <Route path="import" element={<ImportPage />} />
-        <Route path="log" element={<QuickLog />} />
-        <Route path="playbook" element={<Playbook />} />
-        <Route path="review" element={<ReviewPage />} />
-        <Route path="profile" element={<Profile />} />
-      </Route>
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <>
+      <AmbientVideo />
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/demo" element={<DemoGate />} />
+        <Route path="/pricing" element={<Pricing />} />
+        <Route path="/roast" element={<Roast />} />
+        <Route path="/legal" element={<Legal />} />
+        <Route path="/u/:handle" element={<PublicProfile />} />
+        <Route path="/app" element={<Shell />}>
+          <Route index element={<Today />} />
+          <Route path="journal" element={<Journal book="live" />} />
+          <Route path="backtest" element={<Journal book="backtest" />} />
+          <Route path="chart" element={<ChartPage book="live" />} />
+          <Route path="analytics" element={<Analytics book="live" />} />
+          <Route path="accounts" element={<Accounts />} />
+          <Route path="market" element={<Market />} />
+          <Route path="calc" element={<Calculator />} />
+          <Route path="import" element={<ImportPage />} />
+          <Route path="log" element={<QuickLog />} />
+          <Route path="playbook" element={<Playbook />} />
+          <Route path="review" element={<ReviewPage />} />
+          <Route path="profile" element={<Profile />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
   )
 }

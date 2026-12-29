@@ -47,6 +47,41 @@ body::before {
   animation: twinkle 7s ease-in-out infinite alternate;
 }
 #root { position: relative; z-index: 1; }
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ambient-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  filter: saturate(1.2) contrast(1.08) brightness(0.72);
+  animation: ambient-drift 32s ease-in-out infinite alternate;
+}
+.ambient-public .ambient-video { opacity: 0.46; }
+.ambient-app .ambient-video { opacity: 0.34; }
+.ambient-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(980px 560px at 78% 4%, rgba(112, 72, 248, 0.34), transparent 58%),
+    radial-gradient(720px 460px at 6% 8%, rgba(185, 166, 255, 0.12), transparent 52%),
+    linear-gradient(180deg, rgba(5, 4, 10, 0.42), rgba(5, 4, 10, 0.78) 72%, rgba(5, 4, 10, 0.9));
+}
+.ambient-app .ambient-veil {
+  background:
+    radial-gradient(820px 480px at 80% 0%, rgba(112, 72, 248, 0.22), transparent 60%),
+    linear-gradient(180deg, rgba(7, 6, 15, 0.48), rgba(7, 6, 15, 0.78));
+}
+@keyframes ambient-drift {
+  from { transform: scale(1.08) translate3d(0, 0, 0); }
+  to { transform: scale(1.14) translate3d(-1.6%, 1.2%, 0); }
+}
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 h1, h2, h3 {
@@ -58,7 +93,8 @@ h1, h2, h3 {
 }
 p { margin: 0 0 0.85em; color: var(--muted); }
 
-.wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+.wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; position: relative; z-index: 1; }
+main { position: relative; z-index: 1; }
 .site-header, .site-footer {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 12px 16px;
@@ -226,12 +262,13 @@ p { margin: 0 0 0.85em; color: var(--muted); }
   min-height: 100vh;
   color: var(--text);
   position: relative;
+  z-index: 1;
   overflow: hidden;
   background:
     radial-gradient(900px 480px at 92% -10%, rgba(112, 72, 248, 0.46), transparent 58%),
     radial-gradient(700px 420px at -8% 108%, rgba(88, 52, 196, 0.38), transparent 56%),
     radial-gradient(520px 280px at 48% 18%, rgba(185, 166, 255, 0.1), transparent 62%),
-    linear-gradient(180deg, #0c0a18, #07060f 42%, #090714);
+    linear-gradient(180deg, rgba(12, 10, 24, 0.62), rgba(7, 6, 15, 0.74) 42%, rgba(9, 7, 20, 0.8));
 }
 .app::before {
   content: "";
@@ -871,6 +908,7 @@ textarea { min-height: 88px; resize: vertical; }
     scroll-behavior: auto !important;
   }
   .btn:hover, .chip:hover, .card:hover, .metric:hover, .side a:hover { transform: none; }
+  .ambient { display: none; }
 }
 
 @media (max-width: 900px) {

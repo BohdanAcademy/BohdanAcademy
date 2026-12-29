@@ -135,7 +135,7 @@ export function Legal() {
       <main className="wrap section">
         <h1>{tx(state.lang, 'disclaimerTitle')}</h1>
         <p>{tx(state.lang, 'legalBody')}</p>
-        <p>Vector icons: Heroicons (MIT), Tabler Icons (MIT). Original orbit art is drawn for Smena. Sources and licenses are listed in ASSETS.md.</p>
+        <p>Vector icons: Heroicons (MIT), Tabler Icons (MIT). Original orbit art is drawn for Smena. Background footage is freely licensed night-traffic stock, stored locally. Sources and licenses are listed in ASSETS.md.</p>
       </main>
       <SiteFooter />
     </>
