@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { DEMO_NEWS } from '../demo'
 import { tx } from '../i18n'
@@ -11,7 +11,7 @@ const CHECKS = ['news', 'levels', 'limit', 'sleep']
 function sessionNow(): string[] {
   const h = new Date().getUTCHours()
   const open: string[] = []
-  if (h >= 0 && h < 9) open.push('asia')
+  if (h >= 22 || h < 9) open.push('asia')
   if (h >= 7 && h < 16) open.push('london')
   if (h >= 12 && h < 22) open.push('ny')
   if (h >= 12 && h < 16) open.push('overlap')
@@ -31,7 +31,7 @@ export function Today() {
   const live = tradesOf(state.trades, 'live')
   const prop = state.accounts.find((a) => a.kind === 'prop') ?? state.accounts[0]
   const left = remainingDaily(prop, state.trades, today)
-  const open = useMemo(() => sessionNow(), [])
+  const open = sessionNow()
 
   return (
     <div className="page-stage">
@@ -46,7 +46,7 @@ export function Today() {
         <div className="metric">{t('readiness')}<b>{readiness(scores)}%</b></div>
         <div className="metric">{t('remainingDaily')}<b className={left < prop.dailyLossLimit * 0.3 ? 'bad' : 'good'}>{fmt(left, 0)}</b></div>
         <div className="metric">{t('metricsR')}<b>{fmt(live.filter((x) => x.closedAt.startsWith(today)).reduce((s, x) => s + x.r, 0))}</b></div>
-        <div className="metric">{t('sessionsOpen')}<b>{open.map((s) => t(s)).join(', ') || '—'}</b></div>
+        <div className="metric">{t('sessionsOpen')}<b className="session-now">{open.map((s) => t(s)).join(', ')}</b></div>
       </div>
       <div className="grid-2" style={{ marginTop: 16 }}>
         <section className="card today-ready">
