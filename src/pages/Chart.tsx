@@ -50,9 +50,12 @@ export function ChartPage({ book = 'live' }: { book?: Trade['book'] }) {
     canvas.width = w * dpr
     canvas.height = h * dpr
     ctx.scale(dpr, dpr)
-    ctx.fillStyle = '#0b0e14'
+    const sky = ctx.createLinearGradient(0, 0, 0, h)
+    sky.addColorStop(0, '#141028')
+    sky.addColorStop(1, '#07060f')
+    ctx.fillStyle = sky
     ctx.fillRect(0, 0, w, h)
-    ctx.strokeStyle = 'rgba(243, 238, 228, 0.06)'
+    ctx.strokeStyle = 'rgba(185, 166, 255, 0.1)'
     for (let i = 1; i < 5; i += 1) {
       const gy = (h / 5) * i
       ctx.beginPath()
@@ -144,10 +147,15 @@ export function ChartPage({ book = 'live' }: { book?: Trade['book'] }) {
   }
 
   return (
-    <div>
-      <div className="page-kicker">{t('navWork')}</div>
-      <h1>{t('chart')}</h1>
-      <p>{book === 'backtest' ? t('btBook') : t('liveBook')} · {t('sampleNote')}</p>
+    <div className="page-stage">
+      <div className="page-hero">
+        <div>
+          <div className="page-kicker">{t('navWork')}</div>
+          <h1>{t('chart')}</h1>
+          <p>{book === 'backtest' ? t('btBook') : t('liveBook')} · {t('sampleNote')}</p>
+        </div>
+        <div className="hero-orbit" aria-hidden="true" />
+      </div>
       <div className="toolbar">
         {['EURUSD', 'GBPUSD', 'XAUUSD', 'NAS100', 'USDJPY'].map((s) => (
           <button key={s} className={`chip ${symbol === s ? 'on' : ''}`} type="button" onClick={() => { setSymbol(s); setEntry(null); setStop(null) }}>{s}</button>
@@ -155,7 +163,9 @@ export function ChartPage({ book = 'live' }: { book?: Trade['book'] }) {
         <button className={`chip ${side === 'long' ? 'on' : ''}`} type="button" onClick={() => setSide('long')}>{t('long')}</button>
         <button className={`chip ${side === 'short' ? 'on' : ''}`} type="button" onClick={() => setSide('short')}>{t('short')}</button>
       </div>
-      <canvas ref={canvasRef} className="chart-box" onClick={onClick} />
+      <div className="chart-stage">
+        <canvas ref={canvasRef} className="chart-box" onClick={onClick} />
+      </div>
       <label className="stack" style={{ marginTop: 10 }}>{t('replay')} · {replay}
         <input className="range" type="range" min={20} max={140} value={replay} onChange={(e) => setReplay(Number(e.target.value))} />
       </label>

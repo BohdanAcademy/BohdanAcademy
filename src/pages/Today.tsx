@@ -34,9 +34,14 @@ export function Today() {
   const open = useMemo(() => sessionNow(), [])
 
   return (
-    <div>
-      <div className="page-kicker">{t('navDay')}</div>
-      <h1>{t('today')}</h1>
+    <div className="page-stage">
+      <div className="page-hero">
+        <div>
+          <div className="page-kicker">{t('navDay')}</div>
+          <h1>{t('today')}</h1>
+        </div>
+        <div className="hero-orbit" aria-hidden="true" />
+      </div>
       <div className="metrics">
         <div className="metric">{t('readiness')}<b>{readiness(scores)}%</b></div>
         <div className="metric">{t('remainingDaily')}<b className={left < prop.dailyLossLimit * 0.3 ? 'bad' : 'good'}>{fmt(left, 0)}</b></div>
@@ -44,7 +49,7 @@ export function Today() {
         <div className="metric">{t('sessionsOpen')}<b>{open.map((s) => t(s)).join(', ') || '—'}</b></div>
       </div>
       <div className="grid-2" style={{ marginTop: 16 }}>
-        <section className="card">
+        <section className="card today-ready">
           <div className="ready-orb"><b>{readiness(scores)}%</b></div>
           <h3>{t('readiness')}</h3>
           {SCORE_KEYS.map((key) => (
@@ -76,7 +81,7 @@ export function Today() {
           </button>
           {saved ? <p className="flash">{t('prepSaved')}</p> : null}
         </section>
-        <section className="card">
+        <section className="card today-news">
           <h3>{t('news')}</h3>
           <div className="session-row">
             {open.map((s) => <span className="session-pill" key={s}>{t(s)}</span>)}

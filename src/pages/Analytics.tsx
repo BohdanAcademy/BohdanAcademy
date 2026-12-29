@@ -30,11 +30,16 @@ export function Analytics({ book }: { book: Book }) {
   ] as const
 
   return (
-    <div>
-      <div className="page-kicker">{t('navRead')}</div>
-      <h1>{t('analytics')}</h1>
-      <p className="page-lead">{book === 'live' ? t('liveBook') : t('btBook')}</p>
-      <div className="metrics">
+    <div className="page-stage">
+      <div className="page-hero">
+        <div>
+          <div className="page-kicker">{t('navRead')}</div>
+          <h1>{t('analytics')}</h1>
+          <p className="page-lead">{book === 'live' ? t('liveBook') : t('btBook')}</p>
+        </div>
+        <div className="hero-orbit" aria-hidden="true" />
+      </div>
+      <div className="metrics metrics-glow">
         <div className="metric">{t('winrate')}<b>{pct(winrate(trades))}</b></div>
         <div className="metric">{t('expectancy')}<b>{fmt(avgR(trades))}</b></div>
         <div className="metric">{t('profitFactor')}<b>{fmt(profitFactor(trades))}</b></div>

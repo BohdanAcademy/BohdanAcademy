@@ -44,7 +44,7 @@ export function SiteIntro({ onDone }: { onDone: () => void }) {
       onDone()
       return
     }
-    const auto = window.setTimeout(finish, 2400)
+    const auto = window.setTimeout(finish, 4000)
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape' || event.key === 'Enter' || event.key === ' ') {
         event.preventDefault()
@@ -66,7 +66,10 @@ export function SiteIntro({ onDone }: { onDone: () => void }) {
   return (
     <div className={`intro ${leaving ? 'intro-out' : ''}`} role="dialog" aria-modal="true" aria-label={t('brand')}>
       <div className="intro-stars" aria-hidden="true" />
+      <div className="intro-streak intro-streak-a" aria-hidden="true" />
+      <div className="intro-streak intro-streak-b" aria-hidden="true" />
       <div className="intro-glow" aria-hidden="true" />
+      <div className="intro-flare" aria-hidden="true" />
       <svg className="intro-orbit" viewBox="0 0 640 640" fill="none" aria-hidden="true">
         <defs>
           <radialGradient id="intro-glow" cx="50%" cy="50%" r="50%">
@@ -89,6 +92,10 @@ export function SiteIntro({ onDone }: { onDone: () => void }) {
         <g className="intro-ring">
           <ellipse cx="320" cy="320" rx="230" ry="78" stroke="url(#intro-ring)" strokeWidth="10" transform="rotate(-18 320 320)" />
           <circle cx="492" cy="214" r="7" fill="#ffffff" />
+        </g>
+        <g className="intro-ring intro-ring-late">
+          <ellipse cx="320" cy="320" rx="188" ry="54" stroke="#b9a6ff" strokeOpacity="0.55" strokeWidth="3" transform="rotate(28 320 320)" />
+          <circle cx="168" cy="392" r="4.5" fill="#b9a6ff" />
         </g>
         <ellipse cx="320" cy="320" rx="168" ry="168" stroke="#b9a6ff" strokeOpacity="0.35" strokeWidth="1.5" />
         <ellipse cx="320" cy="320" rx="214" ry="214" stroke="#7048f8" strokeOpacity="0.28" strokeWidth="1.2" strokeDasharray="4 10" />

@@ -25,6 +25,7 @@ export function Journal({ book }: { book: Book }) {
   const [filter, setFilter] = useState('all')
   const [idea, setIdea] = useState({ symbol: 'EURUSD', bias: '', invalidation: '', notes: '' })
   const [saved, setSaved] = useState(false)
+  const previewR = form.entry && form.stop && form.exit ? rFromPrices(form.side, form.entry, form.exit, form.stop) : null
   const rows = useMemo(
     () =>
       state.trades
@@ -66,11 +67,25 @@ export function Journal({ book }: { book: Book }) {
   }
 
   return (
-    <div>
-      <div className="page-kicker">{t('navWork')}</div>
-      <h1>{book === 'live' ? t('journal') : t('backtest')}</h1>
-      <p className="page-lead">{book === 'live' ? t('liveBook') : t('btBook')}</p>
-      <div className="card journal-stage">
+    <div className="page-stage">
+      <div className="page-hero">
+        <div>
+          <div className="page-kicker">{t('navWork')}</div>
+          <h1>{book === 'live' ? t('journal') : t('backtest')}</h1>
+          <p className="page-lead">{book === 'live' ? t('liveBook') : t('btBook')}</p>
+        </div>
+        <div className="hero-orbit" aria-hidden="true" />
+      </div>
+      <div className="ticket-layout">
+      <div className="card journal-stage ticket">
+        <div className="ticket-head">
+          <b>{form.symbol || '—'}</b>
+          <span className={`ticket-side ${form.side}`}>{t(form.side)}</span>
+          <span>{t(form.session)}</span>
+          <span className={previewR == null ? '' : previewR >= 0 ? 'good' : 'bad'}>
+            {previewR == null ? 'R —' : `${previewR >= 0 ? '+' : ''}${previewR.toFixed(2)} R`}
+          </span>
+        </div>
         <div className="form">
           <label>{t('symbol')}<input value={form.symbol} onChange={(e) => setForm({ ...form, symbol: e.target.value })} /></label>
           <label>{t('side')}
@@ -108,6 +123,17 @@ export function Journal({ book }: { book: Book }) {
         </div>
         <button className="btn" type="button" onClick={save} style={{ marginTop: 12 }}>{t('addTrade')}</button>
         {saved ? <p className="flash">{t('tradeSaved')}</p> : null}
+      </div>
+      <aside className="card ticket-rail">
+        <div className="page-kicker">{t('setup')}</div>
+        <b>{form.setup || '—'}</b>
+        <div className="rail-level"><span>{t('entry')}</span><strong>{form.entry || '—'}</strong></div>
+        <div className="rail-level stop"><span>{t('stop')}</span><strong>{form.stop || '—'}</strong></div>
+        <div className="rail-level exit"><span>{t('exit')}</span><strong>{form.exit || '—'}</strong></div>
+        <div className={`rail-r ${previewR == null ? '' : previewR >= 0 ? 'good' : 'bad'}`}>
+          {previewR == null ? 'R —' : `${previewR >= 0 ? '+' : ''}${previewR.toFixed(2)} R`}
+        </div>
+      </aside>
       </div>
       {book === 'live' ? (
         <div className="card" style={{ marginTop: 16 }}>
