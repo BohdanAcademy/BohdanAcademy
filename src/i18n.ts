@@ -189,6 +189,7 @@ const ru: Record<string, string> = {
   saved: 'Сохранено',
   imported: 'Импорт записан',
   date: 'Дата',
+  skipIntro: 'Пропустить',
 }
 
 const uk: Record<string, string> = {
@@ -318,6 +319,7 @@ const uk: Record<string, string> = {
   saved: 'Збережено',
   imported: 'Імпорт записано',
   date: 'Дата',
+  skipIntro: 'Пропустити',
   high: 'висока',
   medium: 'середня',
   navDay: 'День',
@@ -510,6 +512,7 @@ const en: Record<string, string> = {
   saved: 'Saved',
   imported: 'Import written',
   date: 'Date',
+  skipIntro: 'Skip',
   high: 'high',
   medium: 'medium',
   navDay: 'Day',

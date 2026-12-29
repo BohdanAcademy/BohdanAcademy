@@ -180,7 +180,7 @@ export function QuickLog() {
       <div className="phone">
         {log.map((item, i) => <div key={`${item}-${i}`} className={`bubble ${i % 2 ? 'me' : ''}`}>{item}</div>)}
         <div style={{ marginTop: 'auto' }}>
-          <input style={{ width: '100%' }} value={line} onChange={(e) => setLine(e.target.value)} />
+          <textarea style={{ width: '100%', minHeight: 72 }} value={line} onChange={(e) => setLine(e.target.value)} />
           <button
             className="btn"
             type="button"

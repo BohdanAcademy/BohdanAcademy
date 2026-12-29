@@ -145,7 +145,7 @@ export function Journal({ book }: { book: Book }) {
           <button key={a.id} className={`chip ${filter === a.id ? 'on' : ''}`} type="button" onClick={() => setFilter(a.id)}>{a.name}</button>
         ))}
       </div>
-      <div className="card table-wrap">
+      <div className="card table-wrap ledger">
         {!rows.length ? <p>{t('emptyJournal')}</p> : (
           <table>
             <thead>

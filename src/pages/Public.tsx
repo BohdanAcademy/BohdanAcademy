@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { DEMO_ACCOUNTS, buildDemoState } from '../demo'
 import { tx } from '../i18n'
+import { introPending, SiteIntro } from '../intro'
 import { avgR, equityCurve, fmt, maxDrawdownR, pct, profitFactor, roastText, sumPnl, sumR, tradesOf, winrate } from '../stats'
 import { useStore } from '../store'
 import { OrbitArt, SiteFooter, SiteHeader, Spark } from '../ui'
@@ -11,8 +12,10 @@ export function Landing() {
   const { state, enterDemo } = useStore()
   const nav = useNavigate()
   const t = (k: string) => tx(state.lang, k)
+  const [intro, setIntro] = useState(() => introPending())
   return (
     <>
+      {intro ? <SiteIntro onDone={() => setIntro(false)} /> : null}
       <SiteHeader />
       <main className="wrap">
         <section className="hero">

@@ -107,7 +107,7 @@ export function Spark({ values }: { values: number[] }) {
   return (
     <svg className="eq" viewBox="0 0 100 100" preserveAspectRatio="none">
       <polygon fill="rgba(112, 72, 248, 0.28)" points={area} />
-      <polyline fill="none" stroke="#b9a6ff" strokeWidth="2.2" points={line} />
+      <polyline fill="none" stroke="#b9a6ff" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" points={line} />
     </svg>
   )
 }
