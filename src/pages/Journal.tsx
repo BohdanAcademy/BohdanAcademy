@@ -67,9 +67,10 @@ export function Journal({ book }: { book: Book }) {
 
   return (
     <div>
+      <div className="page-kicker">{t('navWork')}</div>
       <h1>{book === 'live' ? t('journal') : t('backtest')}</h1>
       <p className="page-lead">{book === 'live' ? t('liveBook') : t('btBook')}</p>
-      <div className="card">
+      <div className="card journal-stage">
         <div className="form">
           <label>{t('symbol')}<input value={form.symbol} onChange={(e) => setForm({ ...form, symbol: e.target.value })} /></label>
           <label>{t('side')}

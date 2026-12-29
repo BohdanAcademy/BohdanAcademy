@@ -106,8 +106,8 @@ export function Spark({ values }: { values: number[] }) {
   const area = `0,100 ${line} 100,100`
   return (
     <svg className="eq" viewBox="0 0 100 100" preserveAspectRatio="none">
-      <polygon fill="rgba(112, 72, 248, 0.16)" points={area} />
-      <polyline fill="none" stroke="#7048f8" strokeWidth="1.8" points={line} />
+      <polygon fill="rgba(112, 72, 248, 0.28)" points={area} />
+      <polyline fill="none" stroke="#b9a6ff" strokeWidth="2.2" points={line} />
     </svg>
   )
 }

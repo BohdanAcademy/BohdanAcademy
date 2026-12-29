@@ -31,6 +31,7 @@ export function Analytics({ book }: { book: Book }) {
 
   return (
     <div>
+      <div className="page-kicker">{t('navRead')}</div>
       <h1>{t('analytics')}</h1>
       <p className="page-lead">{book === 'live' ? t('liveBook') : t('btBook')}</p>
       <div className="metrics">
@@ -43,7 +44,7 @@ export function Analytics({ book }: { book: Book }) {
         <div className="metric">{t('costR')}<b className="bad">{fmt(ruleCost(trades))}</b></div>
         <div className="metric">{t('tradesN')}<b>{trades.length}</b></div>
       </div>
-      <div className="card" style={{ marginTop: 16 }}>
+      <div className="card equity-stage" style={{ marginTop: 16 }}>
         <h3>{t('equity')}</h3>
         <Spark values={equityCurve(trades)} />
       </div>

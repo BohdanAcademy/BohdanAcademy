@@ -35,6 +35,7 @@ export function Today() {
 
   return (
     <div>
+      <div className="page-kicker">{t('navDay')}</div>
       <h1>{t('today')}</h1>
       <div className="metrics">
         <div className="metric">{t('readiness')}<b>{readiness(scores)}%</b></div>
@@ -44,6 +45,7 @@ export function Today() {
       </div>
       <div className="grid-2" style={{ marginTop: 16 }}>
         <section className="card">
+          <div className="ready-orb"><b>{readiness(scores)}%</b></div>
           <h3>{t('readiness')}</h3>
           {SCORE_KEYS.map((key) => (
             <label key={key} className="stack">
@@ -76,6 +78,9 @@ export function Today() {
         </section>
         <section className="card">
           <h3>{t('news')}</h3>
+          <div className="session-row">
+            {open.map((s) => <span className="session-pill" key={s}>{t(s)}</span>)}
+          </div>
           <table>
             <tbody>
               {DEMO_NEWS.map((n) => (

@@ -145,6 +145,7 @@ export function ChartPage({ book = 'live' }: { book?: Trade['book'] }) {
 
   return (
     <div>
+      <div className="page-kicker">{t('navWork')}</div>
       <h1>{t('chart')}</h1>
       <p>{book === 'backtest' ? t('btBook') : t('liveBook')} · {t('sampleNote')}</p>
       <div className="toolbar">

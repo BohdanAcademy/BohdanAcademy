@@ -37,6 +37,7 @@ export function Accounts() {
 
   return (
     <div>
+      <div className="page-kicker">{t('navDesk')}</div>
       <h1>{t('accounts')}</h1>
       <p>{t('sameLimits')} · 2 prop</p>
       <div className="grid-2">
@@ -98,6 +99,7 @@ export function Calculator() {
   const lots = pips && pip ? money / (pips * pip) : 0
   return (
     <div>
+      <div className="page-kicker">{t('navDesk')}</div>
       <h1>{t('calc')}</h1>
       <div className="form card">
         <label>{t('balance')}<input type="number" value={balance} onChange={(e) => setBalance(Number(e.target.value))} /></label>
@@ -124,6 +126,7 @@ export function ImportPage() {
   const rows = useMemo(() => parseTradeCsv(text, tz), [text, tz])
   return (
     <div>
+      <div className="page-kicker">{t('navWork')}</div>
       <h1>{t('import')}</h1>
       <p>{t('importLead')}</p>
       <div className="toolbar">
@@ -172,6 +175,7 @@ export function QuickLog() {
   const [log, setLog] = useState<string[]>([t('quickLead')])
   return (
     <div>
+      <div className="page-kicker">{t('navWork')}</div>
       <h1>{t('quickLog')}</h1>
       <div className="phone">
         {log.map((item, i) => <div key={`${item}-${i}`} className={`bubble ${i % 2 ? 'me' : ''}`}>{item}</div>)}
@@ -230,6 +234,7 @@ export function Playbook() {
   const live = tradesOf(state.trades, 'live')
   return (
     <div>
+      <div className="page-kicker">{t('navRead')}</div>
       <h1>{t('playbook')}</h1>
       <div className="card">
         {state.rules.map((rule) => {
@@ -260,6 +265,7 @@ export function ReviewPage() {
   const dayTrades = state.trades.filter((tr) => tr.book === 'live' && tr.closedAt.startsWith('2026-12'))
   return (
     <div>
+      <div className="page-kicker">{t('navDay')}</div>
       <h1>{t('eveningTitle')}</h1>
       <div className="card">
         <p>{t('tradesN')}: {dayTrades.length} · {fmt(sumR(dayTrades))} R</p>
@@ -285,6 +291,7 @@ export function Market() {
   const t = (k: string) => tx(state.lang, k)
   return (
     <div>
+      <div className="page-kicker">{t('navRead')}</div>
       <h1>{t('market')}</h1>
       <p>{t('sampleNote')}</p>
       <div className="grid-2">
@@ -379,6 +386,7 @@ export function Profile() {
 
   return (
     <div>
+      <div className="page-kicker">{t('navDesk')}</div>
       <h1>{t('profile')}</h1>
       <div className="profile-hero">
         <div className="avatar">{(state.name || 'S').slice(0, 1)}</div>
