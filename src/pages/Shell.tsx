@@ -2,6 +2,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { tx } from '../i18n'
 import { useStore } from '../store'
 import { LangSwitch, Mark } from '../ui'
+import { Icon } from '../icons'
 import { useEffect, useState } from 'react'
 
 const GROUPS = [
@@ -63,6 +64,7 @@ export function Shell() {
             <div className="nav-label">{t(group.label)}</div>
             {group.links.map(([to, key]) => (
               <NavLink key={to} to={to} end={to === '/app'} className={({ isActive }) => (isActive ? 'active' : '')}>
+                <Icon name={key} />
                 {t(key)}
               </NavLink>
             ))}

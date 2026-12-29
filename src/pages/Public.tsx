@@ -4,7 +4,8 @@ import { DEMO_ACCOUNTS, buildDemoState } from '../demo'
 import { tx } from '../i18n'
 import { avgR, equityCurve, fmt, maxDrawdownR, pct, profitFactor, roastText, sumPnl, sumR, tradesOf, winrate } from '../stats'
 import { useStore } from '../store'
-import { SiteFooter, SiteHeader, Spark } from '../ui'
+import { OrbitArt, SiteFooter, SiteHeader, Spark } from '../ui'
+import { Icon } from '../icons'
 
 export function Landing() {
   const { state, enterDemo } = useStore()
@@ -36,23 +37,25 @@ export function Landing() {
             </div>
             <p className="disclaimer">{t('notAdvice')}</p>
           </div>
-          <div className="hero-card">
-            <div className="kicker">{t('loopTitle')}</div>
-            <div className="timeline">
-              <article><b>01</b><p>{t('loop1')}</p></article>
-              <article><b>02</b><p>{t('loop2')}</p></article>
-              <article><b>03</b><p>{t('loop3')}</p></article>
+          <OrbitArt>
+            <div className="hero-glass">
+              <div className="kicker">{t('loopTitle')}</div>
+              <div className="timeline">
+                <article><b>01</b><p>{t('loop1')}</p></article>
+                <article><b>02</b><p>{t('loop2')}</p></article>
+                <article><b>03</b><p>{t('loop3')}</p></article>
+              </div>
             </div>
-          </div>
+          </OrbitArt>
         </section>
         <section className="section" id="product">
           <div className="kicker">{t('navProduct')}</div>
           <h2>{t('offerTitle')}</h2>
           <p>{t('offerLead')}</p>
           <div className="grid-3">
-            <article className="card"><div className="kicker">01</div><h3>{t('today')}</h3><p>{t('loop1')}</p></article>
-            <article className="card"><div className="kicker">02</div><h3>{t('chart')}</h3><p>{t('saveFromChart')}</p></article>
-            <article className="card"><div className="kicker">03</div><h3>{t('analytics')}</h3><p>{t('costR')}</p></article>
+            <article className="card"><div className="card-icon"><Icon name="today" /></div><div className="kicker">01</div><h3>{t('today')}</h3><p>{t('loop1')}</p></article>
+            <article className="card"><div className="card-icon"><Icon name="chart" /></div><div className="kicker">02</div><h3>{t('chart')}</h3><p>{t('saveFromChart')}</p></article>
+            <article className="card"><div className="card-icon"><Icon name="analytics" /></div><div className="kicker">03</div><h3>{t('analytics')}</h3><p>{t('costR')}</p></article>
           </div>
         </section>
       </main>
@@ -129,6 +132,7 @@ export function Legal() {
       <main className="wrap section">
         <h1>{tx(state.lang, 'disclaimerTitle')}</h1>
         <p>{tx(state.lang, 'legalBody')}</p>
+        <p>Vector icons: Heroicons (MIT), Tabler Icons (MIT). Original orbit art is drawn for Smena. Sources and licenses are listed in ASSETS.md.</p>
       </main>
       <SiteFooter />
     </>
