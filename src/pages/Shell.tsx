@@ -4,20 +4,40 @@ import { useStore } from '../store'
 import { LangSwitch, Mark } from '../ui'
 import { useEffect, useState } from 'react'
 
-const LINKS = [
-  ['/app', 'today'],
-  ['/app/journal', 'journal'],
-  ['/app/chart', 'chart'],
-  ['/app/analytics', 'analytics'],
-  ['/app/accounts', 'accounts'],
-  ['/app/backtest', 'backtest'],
-  ['/app/market', 'market'],
-  ['/app/calc', 'calc'],
-  ['/app/import', 'import'],
-  ['/app/log', 'quickLog'],
-  ['/app/playbook', 'playbook'],
-  ['/app/review', 'review'],
-  ['/app/profile', 'profile'],
+const GROUPS = [
+  {
+    label: 'navDay',
+    links: [
+      ['/app', 'today'],
+      ['/app/review', 'review'],
+    ],
+  },
+  {
+    label: 'navWork',
+    links: [
+      ['/app/journal', 'journal'],
+      ['/app/chart', 'chart'],
+      ['/app/log', 'quickLog'],
+      ['/app/import', 'import'],
+      ['/app/backtest', 'backtest'],
+    ],
+  },
+  {
+    label: 'navRead',
+    links: [
+      ['/app/analytics', 'analytics'],
+      ['/app/playbook', 'playbook'],
+      ['/app/market', 'market'],
+    ],
+  },
+  {
+    label: 'navDesk',
+    links: [
+      ['/app/accounts', 'accounts'],
+      ['/app/calc', 'calc'],
+      ['/app/profile', 'profile'],
+    ],
+  },
 ] as const
 
 export function Shell() {
@@ -34,16 +54,21 @@ export function Shell() {
   return (
     <div className="app">
       <aside className="side">
-        <NavLink to="/" className="brand" style={{ marginBottom: 16 }}>
+        <NavLink to="/" className="brand">
           <Mark />
           {t('brand')}
         </NavLink>
-        {LINKS.map(([to, key]) => (
-          <NavLink key={to} to={to} end={to === '/app'} className={({ isActive }) => (isActive ? 'active' : '')}>
-            {t(key)}
-          </NavLink>
+        {GROUPS.map((group) => (
+          <div key={group.label}>
+            <div className="nav-label">{t(group.label)}</div>
+            {group.links.map(([to, key]) => (
+              <NavLink key={to} to={to} end={to === '/app'} className={({ isActive }) => (isActive ? 'active' : '')}>
+                {t(key)}
+              </NavLink>
+            ))}
+          </div>
         ))}
-        <div style={{ marginTop: 16 }}>
+        <div style={{ marginTop: 18 }}>
           <LangSwitch />
         </div>
       </aside>
@@ -75,7 +100,7 @@ export function Shell() {
           </div>
         ) : null}
         <Outlet />
-        <p className="disclaimer">{t('notAdvice')}</p>
+        <p className="disclaimer" style={{ marginTop: 28 }}>{t('notAdvice')}</p>
       </div>
     </div>
   )

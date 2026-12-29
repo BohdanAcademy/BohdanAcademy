@@ -322,31 +322,31 @@ export function Profile() {
     canvas.height = 630
     const ctx = canvas.getContext('2d')
     if (!ctx) return null
-    ctx.fillStyle = '#121714'
+    ctx.fillStyle = '#f3eee4'
     ctx.fillRect(0, 0, 1200, 630)
-    ctx.fillStyle = '#c9843a'
+    ctx.fillStyle = '#9a4f2a'
     ctx.fillRect(0, 0, 16, 630)
-    ctx.fillStyle = '#e8e4dc'
-    ctx.font = '48px Fraunces, serif'
+    ctx.fillStyle = '#1c1915'
+    ctx.font = '48px Newsreader, serif'
     ctx.fillText(state.name || 'Smena', 64, 100)
-    ctx.font = '28px Manrope, sans-serif'
-    ctx.fillStyle = '#9aa396'
+    ctx.font = '28px Outfit, sans-serif'
+    ctx.fillStyle = '#6d655a'
     ctx.fillText(`@${state.handle} · ${t('liveBook')}`, 64, 150)
-    ctx.fillStyle = '#e8e4dc'
-    ctx.font = '36px Manrope, sans-serif'
+    ctx.fillStyle = '#1c1915'
+    ctx.font = '36px Outfit, sans-serif'
     ctx.fillText(`${t('winrate')} ${pct(winrate(live))}`, 64, 240)
     ctx.fillText(`${t('netR')} ${fmt(sumR(live))}`, 64, 300)
     ctx.fillText(`PF ${fmt(profitFactor(live))}`, 64, 360)
     ctx.fillText(`DD ${fmt(maxDrawdownR(live))} R`, 64, 420)
-    ctx.fillStyle = '#9aa396'
-    ctx.font = '22px Manrope, sans-serif'
+    ctx.fillStyle = '#6d655a'
+    ctx.font = '22px Outfit, sans-serif'
     ctx.fillText(t('notAdvice'), 64, 560)
     const curve = equityCurve(live)
     if (curve.length > 1) {
       const min = Math.min(...curve)
       const max = Math.max(...curve)
       const span = max - min || 1
-      ctx.strokeStyle = '#c9843a'
+      ctx.strokeStyle = '#9a4f2a'
       ctx.lineWidth = 4
       ctx.beginPath()
       curve.forEach((v, i) => {

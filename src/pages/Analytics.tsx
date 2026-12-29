@@ -32,7 +32,7 @@ export function Analytics({ book }: { book: Book }) {
   return (
     <div>
       <h1>{t('analytics')}</h1>
-      <p>{book === 'live' ? t('liveBook') : t('btBook')}</p>
+      <p className="page-lead">{book === 'live' ? t('liveBook') : t('btBook')}</p>
       <div className="metrics">
         <div className="metric">{t('winrate')}<b>{pct(winrate(trades))}</b></div>
         <div className="metric">{t('expectancy')}<b>{fmt(avgR(trades))}</b></div>

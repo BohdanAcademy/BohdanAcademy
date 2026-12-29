@@ -50,8 +50,16 @@ export function ChartPage({ book = 'live' }: { book?: Trade['book'] }) {
     canvas.width = w * dpr
     canvas.height = h * dpr
     ctx.scale(dpr, dpr)
-    ctx.fillStyle = '#0c100e'
+    ctx.fillStyle = '#171410'
     ctx.fillRect(0, 0, w, h)
+    ctx.strokeStyle = 'rgba(243, 238, 228, 0.06)'
+    for (let i = 1; i < 5; i += 1) {
+      const gy = (h / 5) * i
+      ctx.beginPath()
+      ctx.moveTo(0, gy)
+      ctx.lineTo(w, gy)
+      ctx.stroke()
+    }
     const highs = visible.map((c) => c.h)
     const lows = visible.map((c) => c.l)
     const max = Math.max(...highs)
@@ -61,7 +69,7 @@ export function ChartPage({ book = 'live' }: { book?: Trade['book'] }) {
     const cw = w / visible.length
     visible.forEach((c, i) => {
       const x = i * cw + cw / 2
-      ctx.strokeStyle = c.c >= c.o ? '#6fbf8a' : '#d46a5a'
+      ctx.strokeStyle = c.c >= c.o ? '#7dba93' : '#d27a6c'
       ctx.beginPath()
       ctx.moveTo(x, y(c.h))
       ctx.lineTo(x, y(c.l))
@@ -72,14 +80,14 @@ export function ChartPage({ book = 'live' }: { book?: Trade['book'] }) {
       ctx.fillRect(x - cw * 0.3, top, cw * 0.6, bh)
     })
     if (entry) {
-      ctx.strokeStyle = '#c9843a'
+      ctx.strokeStyle = '#d7a06a'
       ctx.beginPath()
       ctx.moveTo(0, y(entry))
       ctx.lineTo(w, y(entry))
       ctx.stroke()
     }
     if (stop) {
-      ctx.strokeStyle = '#d46a5a'
+      ctx.strokeStyle = '#d27a6c'
       ctx.beginPath()
       ctx.moveTo(0, y(stop))
       ctx.lineTo(w, y(stop))

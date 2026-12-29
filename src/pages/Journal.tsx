@@ -68,7 +68,7 @@ export function Journal({ book }: { book: Book }) {
   return (
     <div>
       <h1>{book === 'live' ? t('journal') : t('backtest')}</h1>
-      <p>{book === 'live' ? t('liveBook') : t('btBook')}</p>
+      <p className="page-lead">{book === 'live' ? t('liveBook') : t('btBook')}</p>
       <div className="card">
         <div className="form">
           <label>{t('symbol')}<input value={form.symbol} onChange={(e) => setForm({ ...form, symbol: e.target.value })} /></label>

@@ -6,9 +6,9 @@ import type { Lang } from './types'
 export function Mark() {
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="16" fill="#101411" />
-      <path d="M14 40c8-18 28-18 36 0" fill="none" stroke="#c9843a" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="32" cy="28" r="4" fill="#e8e4dc" />
+      <rect width="64" height="64" rx="14" fill="#f3eee4" />
+      <path d="M13 41c9-20 29-20 38 0" fill="none" stroke="#1c1915" strokeWidth="3.5" strokeLinecap="round" />
+      <circle cx="32" cy="27" r="3.5" fill="#9a4f2a" />
     </svg>
   )
 }
@@ -63,16 +63,17 @@ export function Spark({ values }: { values: number[] }) {
   const min = Math.min(...values)
   const max = Math.max(...values)
   const span = max - min || 1
-  const pts = values
-    .map((v, i) => {
-      const x = (i / (values.length - 1)) * 100
-      const y = 100 - ((v - min) / span) * 100
-      return `${x},${y}`
-    })
-    .join(' ')
+  const pts = values.map((v, i) => {
+    const x = (i / (values.length - 1)) * 100
+    const y = 92 - ((v - min) / span) * 80
+    return `${x},${y}`
+  })
+  const line = pts.join(' ')
+  const area = `0,100 ${line} 100,100`
   return (
     <svg className="eq" viewBox="0 0 100 100" preserveAspectRatio="none">
-      <polyline fill="none" stroke="#c9843a" strokeWidth="1.6" points={pts} />
+      <polygon fill="rgba(154, 79, 42, 0.12)" points={area} />
+      <polyline fill="none" stroke="#9a4f2a" strokeWidth="1.8" points={line} />
     </svg>
   )
 }

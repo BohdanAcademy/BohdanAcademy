@@ -182,6 +182,10 @@ const ru: Record<string, string> = {
   checkSleep: 'Сон достаточный',
   high: 'высокая',
   medium: 'средняя',
+  navDay: 'День',
+  navWork: 'Работа',
+  navRead: 'Разбор',
+  navDesk: 'Стол',
   saved: 'Сохранено',
   imported: 'Импорт записан',
   date: 'Дата',
@@ -316,6 +320,10 @@ const uk: Record<string, string> = {
   date: 'Дата',
   high: 'висока',
   medium: 'середня',
+  navDay: 'День',
+  navWork: 'Робота',
+  navRead: 'Розбір',
+  navDesk: 'Стіл',
 }
 
 const en: Record<string, string> = {
@@ -504,6 +512,10 @@ const en: Record<string, string> = {
   date: 'Date',
   high: 'high',
   medium: 'medium',
+  navDay: 'Day',
+  navWork: 'Work',
+  navRead: 'Review',
+  navDesk: 'Desk',
 }
 
 const dict: Record<Lang, Record<string, string>> = { ru, uk, en }

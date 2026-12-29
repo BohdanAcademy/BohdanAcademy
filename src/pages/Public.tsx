@@ -38,18 +38,21 @@ export function Landing() {
           </div>
           <div className="hero-card">
             <div className="kicker">{t('loopTitle')}</div>
-            <p>{t('loop1')}</p>
-            <p>{t('loop2')}</p>
-            <p>{t('loop3')}</p>
+            <div className="timeline">
+              <article><b>01</b><p>{t('loop1')}</p></article>
+              <article><b>02</b><p>{t('loop2')}</p></article>
+              <article><b>03</b><p>{t('loop3')}</p></article>
+            </div>
           </div>
         </section>
         <section className="section" id="product">
+          <div className="kicker">{t('navProduct')}</div>
           <h2>{t('offerTitle')}</h2>
           <p>{t('offerLead')}</p>
           <div className="grid-3">
-            <article className="card"><h3>{t('today')}</h3><p>{t('loop1')}</p></article>
-            <article className="card"><h3>{t('chart')}</h3><p>{t('saveFromChart')}</p></article>
-            <article className="card"><h3>{t('analytics')}</h3><p>{t('costR')}</p></article>
+            <article className="card"><div className="kicker">01</div><h3>{t('today')}</h3><p>{t('loop1')}</p></article>
+            <article className="card"><div className="kicker">02</div><h3>{t('chart')}</h3><p>{t('saveFromChart')}</p></article>
+            <article className="card"><div className="kicker">03</div><h3>{t('analytics')}</h3><p>{t('costR')}</p></article>
           </div>
         </section>
       </main>
