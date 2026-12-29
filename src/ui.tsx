@@ -1,0 +1,78 @@
+import { NavLink } from 'react-router-dom'
+import { tx } from './i18n'
+import { useStore } from './store'
+import type { Lang } from './types'
+
+export function Mark() {
+  return (
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="16" fill="#101411" />
+      <path d="M14 40c8-18 28-18 36 0" fill="none" stroke="#c9843a" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="32" cy="28" r="4" fill="#e8e4dc" />
+    </svg>
+  )
+}
+
+export function LangSwitch() {
+  const { state, setLang } = useStore()
+  const langs: Lang[] = ['ru', 'uk', 'en']
+  return (
+    <div className="lang">
+      {langs.map((lang) => (
+        <button key={lang} className={state.lang === lang ? 'on' : ''} onClick={() => setLang(lang)} type="button">
+          {lang.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export function SiteHeader() {
+  const { state } = useStore()
+  const t = (k: string) => tx(state.lang, k)
+  return (
+    <header className="wrap site-header">
+      <NavLink to="/" className="brand">
+        <Mark />
+        {t('brand')}
+      </NavLink>
+      <nav className="nav">
+        <NavLink to="/#product">{t('navProduct')}</NavLink>
+        <NavLink to="/demo">{t('navDemo')}</NavLink>
+        <NavLink to="/pricing">{t('navPricing')}</NavLink>
+        <NavLink to="/roast">{t('navRoast')}</NavLink>
+        <NavLink to="/legal">{t('navLegal')}</NavLink>
+      </nav>
+      <LangSwitch />
+    </header>
+  )
+}
+
+export function SiteFooter() {
+  const { state } = useStore()
+  return (
+    <footer className="wrap site-footer disclaimer">
+      <span>{tx(state.lang, 'footerCopy')}</span>
+      <span>{tx(state.lang, 'notAdvice')}</span>
+    </footer>
+  )
+}
+
+export function Spark({ values }: { values: number[] }) {
+  if (values.length < 2) return null
+  const min = Math.min(...values)
+  const max = Math.max(...values)
+  const span = max - min || 1
+  const pts = values
+    .map((v, i) => {
+      const x = (i / (values.length - 1)) * 100
+      const y = 100 - ((v - min) / span) * 100
+      return `${x},${y}`
+    })
+    .join(' ')
+  return (
+    <svg className="eq" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <polyline fill="none" stroke="#c9843a" strokeWidth="1.6" points={pts} />
+    </svg>
+  )
+}
