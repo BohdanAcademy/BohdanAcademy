@@ -60,23 +60,23 @@ body::before {
   height: 100%;
   object-fit: cover;
   transform: scale(1.08);
-  filter: saturate(1.2) contrast(1.08) brightness(0.72);
+  filter: saturate(1.12) contrast(1.06) brightness(1.04);
   animation: ambient-drift 32s ease-in-out infinite alternate;
 }
-.ambient-public .ambient-video { opacity: 0.52; }
-.ambient-app .ambient-video { opacity: 0.7; }
+.ambient-public .ambient-video { opacity: 0.94; }
+.ambient-app .ambient-video { opacity: 0.96; }
 .ambient-veil {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(980px 560px at 78% 4%, rgba(112, 72, 248, 0.34), transparent 58%),
-    radial-gradient(720px 460px at 6% 8%, rgba(185, 166, 255, 0.12), transparent 52%),
-    linear-gradient(180deg, rgba(5, 4, 10, 0.42), rgba(5, 4, 10, 0.78) 72%, rgba(5, 4, 10, 0.9));
+    linear-gradient(90deg, rgba(5, 4, 10, 0.58) 0%, rgba(5, 4, 10, 0.28) 38%, rgba(5, 4, 10, 0.06) 68%, rgba(5, 4, 10, 0.16) 100%),
+    radial-gradient(980px 560px at 78% 4%, rgba(112, 72, 248, 0.16), transparent 58%),
+    linear-gradient(180deg, rgba(5, 4, 10, 0.12), rgba(5, 4, 10, 0.22) 78%, rgba(5, 4, 10, 0.34));
 }
 .ambient-app .ambient-veil {
   background:
-    radial-gradient(820px 480px at 80% 0%, rgba(112, 72, 248, 0.16), transparent 60%),
-    linear-gradient(180deg, rgba(7, 6, 15, 0.22), rgba(7, 6, 15, 0.46));
+    radial-gradient(820px 480px at 80% 0%, rgba(112, 72, 248, 0.1), transparent 60%),
+    linear-gradient(180deg, rgba(7, 6, 15, 0.04), rgba(7, 6, 15, 0.12));
 }
 @keyframes ambient-drift {
   from { transform: scale(1.08) translate3d(0, 0, 0); }
@@ -141,8 +141,11 @@ main { position: relative; z-index: 1; }
   line-height: 0.94;
   max-width: 12ch;
   font-weight: 600;
-  text-shadow: 0 0 42px rgba(185, 166, 255, 0.28);
+  text-shadow: 0 2px 18px rgba(5, 4, 10, 0.88), 0 0 42px rgba(185, 166, 255, 0.28);
   animation: headline-hit 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero p, .hero .kicker, .hero .disclaimer {
+  text-shadow: 0 1px 12px rgba(5, 4, 10, 0.9), 0 0 18px rgba(5, 4, 10, 0.7);
 }
 .hero-card, .card, .panel {
   background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
@@ -926,6 +929,11 @@ textarea { min-height: 88px; resize: vertical; }
   }
   .hero { padding-top: 36px; min-height: auto; }
   .hero h1 { max-width: none; }
+  .ambient-public .ambient-veil {
+    background:
+      linear-gradient(180deg, rgba(5, 4, 10, 0.38), rgba(5, 4, 10, 0.16) 42%, rgba(5, 4, 10, 0.06) 70%, rgba(5, 4, 10, 0.2)),
+      linear-gradient(90deg, rgba(5, 4, 10, 0.36), rgba(5, 4, 10, 0.08) 72%);
+  }
   .orbit-stage { min-height: 320px; }
   .hero-glass { width: 100%; }
   .side {
