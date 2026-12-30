@@ -40,8 +40,8 @@ export function AmbientVideo() {
       <video
         ref={videoRef}
         className="ambient-video"
-        src="/video/night-traffic.mp4"
-        poster="/video/night-traffic.jpg"
+        src="/video/night-hypercar.mp4"
+        poster="/video/night-hypercar.jpg"
         muted
         loop
         playsInline

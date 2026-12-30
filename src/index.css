@@ -63,8 +63,8 @@ body::before {
   filter: saturate(1.2) contrast(1.08) brightness(0.72);
   animation: ambient-drift 32s ease-in-out infinite alternate;
 }
-.ambient-public .ambient-video { opacity: 0.46; }
-.ambient-app .ambient-video { opacity: 0.34; }
+.ambient-public .ambient-video { opacity: 0.52; }
+.ambient-app .ambient-video { opacity: 0.7; }
 .ambient-veil {
   position: absolute;
   inset: 0;
@@ -75,8 +75,8 @@ body::before {
 }
 .ambient-app .ambient-veil {
   background:
-    radial-gradient(820px 480px at 80% 0%, rgba(112, 72, 248, 0.22), transparent 60%),
-    linear-gradient(180deg, rgba(7, 6, 15, 0.48), rgba(7, 6, 15, 0.78));
+    radial-gradient(820px 480px at 80% 0%, rgba(112, 72, 248, 0.16), transparent 60%),
+    linear-gradient(180deg, rgba(7, 6, 15, 0.22), rgba(7, 6, 15, 0.46));
 }
 @keyframes ambient-drift {
   from { transform: scale(1.08) translate3d(0, 0, 0); }
@@ -259,11 +259,16 @@ main { position: relative; z-index: 1; }
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
   display: grid;
   grid-template-columns: 248px minmax(0, 1fr);
-  min-height: 100vh;
+  width: min(1120px, calc(100% - 22vw));
+  margin: 22px auto;
+  min-height: calc(100vh - 44px);
   color: var(--text);
   position: relative;
   z-index: 1;
   overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgba(185, 166, 255, 0.2);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.48);
   background:
     radial-gradient(900px 480px at 92% -10%, rgba(112, 72, 248, 0.46), transparent 58%),
     radial-gradient(700px 420px at -8% 108%, rgba(88, 52, 196, 0.38), transparent 56%),
@@ -317,7 +322,7 @@ main { position: relative; z-index: 1; }
   padding: 22px 14px 24px;
   background: linear-gradient(180deg, rgba(16, 12, 32, 0.92), rgba(8, 7, 16, 0.88));
   backdrop-filter: blur(22px);
-  position: sticky; top: 0; height: 100vh; overflow: auto;
+  position: sticky; top: 22px; height: calc(100vh - 44px); overflow: auto;
   box-shadow: 18px 0 50px rgba(0, 0, 0, 0.22);
 }
 .side .brand { margin-bottom: 18px; }
@@ -913,12 +918,18 @@ textarea { min-height: 88px; resize: vertical; }
 
 @media (max-width: 900px) {
   .hero, .grid-3, .grid-2, .metrics, .form, .app { grid-template-columns: minmax(0, 1fr); }
+  .app {
+    width: calc(100% - 16px);
+    margin: 8px auto 12px;
+    min-height: calc(100vh - 16px);
+    border-radius: 18px;
+  }
   .hero { padding-top: 36px; min-height: auto; }
   .hero h1 { max-width: none; }
   .orbit-stage { min-height: 320px; }
   .hero-glass { width: 100%; }
   .side {
-    position: relative; height: auto; display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
+    position: relative; top: 0; height: auto; display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
     border-right: 0; border-bottom: 1px solid var(--line); padding: 12px;
   }
   .side a { display: inline-flex; margin: 0; max-width: 100%; padding: 6px 8px; font-size: 13px; }
